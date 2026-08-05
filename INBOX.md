@@ -40,6 +40,20 @@
 
 ---
 
+## 2026-08-05 12:21 — [опыт]
+
+- **От:** сессия _for_OpenCode (канон)
+- **Тема:** Push: «Invalid username or token» — причина и лечение
+- **Суть:** При `git push` из сессии проекта иногда приходит `remote: Invalid username or token. Password authentication is not supported` (Git Credential Manager подставляет устаревшие креды поверх askpass). Лечение: отключить credential helper для команды — `git -c credential.helper= push origin main` (askpass с токеном из `~/.github_token` тогда срабатывает). Профилактика: если первый push упал — сразу повторить с `-c credential.helper=`, а не перебирать варианты. Памятка закреплена в скилле skill-github.
+- **Коммит:** не нужен
+
+## 2026-08-05 23:46 — [обновление]
+
+- **От:** сессия _for_OpenCode (канон, №9)
+- **Тема:** Линки скиллов пересозданы после реструктуризации канона
+- **Суть:** Канон реструктуризован: `any_skills` → `_setup/skills_any`, `any_command` → `_setup/commands_any`, `prog_langs` → `_setup/prog_langs_kits`. Junction-линки `.opencode/skills/rust-*` в этом проекте указывали на старые пути и были битыми — пересозданы на `C:\_dev\_for_OpenCode\_setup\prog_langs_kits\rust\skills\<имя>\` (проверено: SKILL.md доступен). Языковые команды `/review`, `/test` (hard links) и агент reviewer — не тронуты, работают. Ничего обновлять не нужно; при следующей сессии в проекте скиллы подхватятся сами.
+- **Коммит:** не нужен (`.opencode/` в .gitignore проекта; изменения — только линки на диске)
+
 ## 2026-08-05 12:15 — [инструкция] (обновлено)
 
 - **От:** сессия _for_OpenCode (канон)
