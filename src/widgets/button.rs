@@ -1,4 +1,4 @@
-// v1.0.0 (2026-08-04) button.rs 
+// v1.0.1 (2026-08-19) button.rs 
 use crate::border::{draw_shadow_content, parse_shadow_content, Shadow, ShadowZOrder};
 use crate::renderer::{attr_bool, attr_f64, attr_str, get_padding, resolve_text, RenderCtx};
 use crate::theme::Theme;
@@ -20,6 +20,7 @@ fn cascade_shadow(node: &serde_json::Value, theme: &Theme, widget: &str, key: &s
 }
 
 pub fn render(ui: &mut egui::Ui, node: &serde_json::Value, ctx: &mut RenderCtx) {
+    // Текст или иконка обязательны: без обоих кнопка бесполезна (предупреждение в лог ниже).
     let raw_text = attr_str(node, "text").unwrap_or("");
     let icon_name = attr_str(node, "icon");
 
