@@ -1,4 +1,4 @@
-<!-- v1.0.0 (2026-08-04) AGENTS.md -->
+<!-- v1.0.1 (2026-11-27) AGENTS.md -->
 # AGENTS.md — инструкции для ИИ-ассистентов
 
 ## Основные правила работы
@@ -135,7 +135,7 @@
 
 ## Инструменты opencode
 
-- Скиллы (линки на канон, `.opencode/skills/`): `rust-api-first`, `rust-autosave`, `rust-encoding`, `rust-file-sizes`, `rust-localization`, `rust-naming`, `rust-quick-launch`, `rust-single-source`, `rust-testing`, `rust-ui-testing` (egui_kittest + insta: клики, hover, скриншоты без окна), `rust-versioning`; универсальные (`skill-github`, `encoding`, `logs-md-files` и др.) — глобальные линки на машинах.
-- Команды (`.opencode/command/`): только языковые `review`, `test` (hard links на канон); универсальные (`new-session`, `end-session`, `commit`, `apply-audit`, `update-canon`, `remember`, `help`, `get-id-session`, `audit`, `version`) — глобальные линки `~/.config/opencode/command/` (устанавливает `install-commands.bat/.sh` в каноне); агент `reviewer` (`.opencode/agent/`).
+- Скиллы (линки на канон, `.opencode/skills/`): `rust-api-first`, `rust-autosave`, `rust-encoding`, `rust-file-sizes`, `rust-localization`, `rust-naming`, `rust-quick-launch`, `rust-single-source`, `rust-testing`, `rust-ui-testing` (egui_kittest + insta: клики, hover, скриншоты без окна), `rust-versioning`, `rust-windows-build` (диагностика RC2135/RC1015, embed-resource); универсальные (`skill-github`, `encoding`, `logs-md-files` и др.) — глобальные линки на машинах.
+- Команды (`.opencode/command/`): только языковые `codecheck`, `testing` (hard links на канон); универсальные (`new-session`, `end-session`, `commit`, `apply-audit`, `update-canon`, `remember`, `help`, `get-id-session`, `audit`, `version`) — глобальные линки `~/.config/opencode/command/` (устанавливает `install-commands.bat/.sh` в каноне); агент `reviewer` (`.opencode/agent/`).
 - Тесты UI: `cargo test` (включает `tests/ui_render.rs` — рендер без окна; эталоны скриншотов в `tests/snapshots/`). При изменении внешнего вида: тест упадёт с `.new.png`/`.diff.png` — обновлять эталон только при осознанном изменении стиля.
 - Покрытие: `cargo llvm-cov --workspace` (точка отсчёта 04.08.2026 — 49.33%).
