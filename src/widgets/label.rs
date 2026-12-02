@@ -1,7 +1,8 @@
-// v1.0.1 (2026-12-03) label.rs
-// Метка измеряет текст (галли) и занимает свою реальную высоту — длинный текст переносится,
-// а не обрезается фиксированными 200×size+8. Ширина переноса: атрибут width или доступная.
+// v1.0.2 (2026-12-03) label.rs
+// Метка измеряет текст (галли). Размер = максимум(минимум, содержимое):
+// минимум берётся из width/height узла или темы, без него — по содержимому.
 use crate::renderer::{attr_bool, attr_f64, attr_str, resolve_text, RenderCtx};
+use crate::widgets::base::{minimum_size, size_at_least};
 
 pub fn render(ui: &mut egui::Ui, node: &serde_json::Value, ctx: &RenderCtx) {
     let raw_text = attr_str(node, "text").unwrap_or("");
@@ -34,9 +35,12 @@ pub fn render(ui: &mut egui::Ui, node: &serde_json::Value, ctx: &RenderCtx) {
         rich = rich.monospace();
     }
 
-    let wrap_width = attr_f64(node, "width")
-        .map(|w| w as f32)
-        .unwrap_or_else(|| ui.available_width().max(60.0));
+    let minimum = minimum_size(node, ctx, "Label", egui::Vec2::ZERO);
+    let wrap_width = if minimum.x > 0.0 {
+        minimum.x
+    } else {
+        ui.available_width().max(60.0)
+    };
     let wrap_mode = if wrap {
         egui::TextWrapMode::Wrap
     } else {
@@ -49,13 +53,13 @@ pub fn render(ui: &mut egui::Ui, node: &serde_json::Value, ctx: &RenderCtx) {
         wrap_width,
         egui::TextStyle::Body,
     );
-    let galley_size = galley.size();
+    let reserved = size_at_least(minimum, galley.size());
 
     let out = crate::widgets::base::widget_paint_custom(
         ui,
         node,
         ctx,
-        egui::vec2(galley_size.x, galley_size.y),
+        reserved,
         egui::Sense::hover(),
         true,
     );

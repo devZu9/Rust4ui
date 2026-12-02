@@ -19,9 +19,12 @@ pub fn render(ui: &mut egui::Ui, node: &serde_json::Value, ctx: &mut RenderCtx) 
 
     let mut state = ctx.state.clone();
 
+    let minimum = crate::widgets::base::minimum_size(node, ctx, "ColorPicker", egui::vec2(200.0, 24.0));
+    let reserved = crate::widgets::base::size_at_least(minimum, egui::vec2(24.0, 24.0));
+
     let (_, _) = crate::widgets::base::widget_paint_egui(
         ui, node, ctx,
-        egui::vec2(200.0, 24.0), egui::Sense::hover(), true,
+        reserved, egui::Sense::hover(), true,
         |ui| {
             let new_color = if alpha {
                 let mut rgba = [

@@ -193,6 +193,33 @@ fn test_caption_wraps_and_grows() {
     );
 }
 
+/// Минимум-ширина держится, даже если текст короче (width = минимум).
+#[test]
+fn test_label_minimum_width_holds() {
+    let node = serde_json::json!({"type": "Label", "text": "ОК", "width": 240});
+    let mut harness = ui_helpers::harness_for_node(node);
+    harness.run();
+    let width = harness
+        .get_all_by_label("ОК")
+        .map(|n| n.rect().width())
+        .fold(0.0f32, f32::max);
+    assert!(width >= 239.0, "ширина должна держать минимум 240, получено: {width}");
+}
+
+/// Длинная подпись флажка растягивает виджет больше минимума 200px.
+#[test]
+fn test_checkbox_grows_with_long_text() {
+    let text = "Очень длинная подпись флажка, которая не помещается в двести пикселей";
+    let node = serde_json::json!({"type": "Checkbox", "binding": "flag", "text": text});
+    let mut harness = ui_helpers::harness_for_node(node);
+    harness.run();
+    let width = harness
+        .get_all_by_label(text)
+        .map(|n| n.rect().width())
+        .fold(0.0f32, f32::max);
+    assert!(width > 200.0, "флажок должен растянуться под текст, ширина: {width}");
+}
+
 /// Ссылка с длинной подписью занимает больше старых фиксированных 200px (текст измеряется).
 #[test]
 fn test_hyperlink_fits_text() {

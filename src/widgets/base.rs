@@ -1,12 +1,34 @@
 // v1.0.0 (2026-08-04) base.rs 
 use crate::border::{draw_border, draw_shadow_bg, draw_shadow_border, get_state_border, parse_shadow, Shadow};
-use crate::renderer::{get_attr_ctx, get_margin, get_padding, parse_padding, parse_rounding, RenderCtx};
+use crate::renderer::{attr_f64, get_attr_ctx, get_margin, get_padding, parse_padding, parse_rounding, RenderCtx};
 
 pub struct PaintOut {
     pub response: egui::Response,
     pub content_rect: egui::Rect,
     pub inner_rect: egui::Rect,
     pub rounding_cr: egui::CornerRadius,
+}
+
+/// Минимальный размер виджета: `width`/`height` из узла, иначе из темы для типа, иначе `default`.
+/// Содержимое меньше минимума — виджет держит минимум; больше — растягивается.
+pub fn minimum_size(
+    node: &serde_json::Value,
+    ctx: &RenderCtx,
+    widget: &str,
+    default: egui::Vec2,
+) -> egui::Vec2 {
+    let width = attr_f64(node, "width")
+        .map(|v| v as f32)
+        .unwrap_or_else(|| ctx.theme.w_f64(widget, "width", default.x as f64) as f32);
+    let height = attr_f64(node, "height")
+        .map(|v| v as f32)
+        .unwrap_or_else(|| ctx.theme.w_f64(widget, "height", default.y as f64) as f32);
+    egui::vec2(width, height)
+}
+
+/// Итоговый размер = максимум по каждой оси (минимум, содержимое).
+pub fn size_at_least(minimum: egui::Vec2, content: egui::Vec2) -> egui::Vec2 {
+    egui::vec2(content.x.max(minimum.x), content.y.max(minimum.y))
 }
 
 fn get_bg(

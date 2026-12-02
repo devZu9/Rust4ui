@@ -1,7 +1,8 @@
-// v1.0.1 (2026-12-03) hyperlink.rs
-// Ссылка измеряет текст (галли) и занимает реальную ширину/высоту — длинный URL или подпись
-// не обрезаются фиксированными 200×20.
+// v1.0.2 (2026-12-03) hyperlink.rs
+// Ссылка измеряет текст (галли, без переноса). Размер = максимум(минимум, содержимое):
+// минимум — width/height узла или темы, иначе по содержимому; длинный URL не обрезается.
 use crate::renderer::{attr_str, resolve_text, RenderCtx};
+use crate::widgets::base::{minimum_size, size_at_least};
 
 pub fn render(ui: &mut egui::Ui, node: &serde_json::Value, ctx: &RenderCtx) {
     let url = attr_str(node, "url").unwrap_or("");
@@ -11,19 +12,20 @@ pub fn render(ui: &mut egui::Ui, node: &serde_json::Value, ctx: &RenderCtx) {
 
     let tooltip = attr_str(node, "tooltip").map(|t| resolve_text(t, ctx));
 
+    let minimum = minimum_size(node, ctx, "Hyperlink", egui::Vec2::ZERO);
     let measured = egui::WidgetText::from(text.as_str()).into_galley(
         ui,
         Some(egui::TextWrapMode::Extend),
         ui.available_width().max(60.0),
         egui::TextStyle::Body,
     );
-    let size = measured.size();
+    let reserved = size_at_least(minimum, measured.size() + egui::vec2(2.0, 2.0));
 
     let (_, _resp) = crate::widgets::base::widget_paint_egui(
         ui,
         node,
         ctx,
-        egui::vec2(size.x + 2.0, size.y + 2.0),
+        reserved,
         egui::Sense::click(),
         true,
         |ui| {

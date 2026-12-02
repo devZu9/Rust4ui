@@ -185,7 +185,7 @@
     "showcase.checklist.title": "What this showcase verifies",
     "showcase.checklist.1": "Every widget is shown in its states: normal, hover, press, focus.",
     "showcase.checklist.2": "Spacing and alignment come from the theme scale, not eyeballed per file.",
-    "showcase.checklist.3": "The hierarchy is obvious: heading → section → example → note.",
+    "showcase.checklist.3": "The hierarchy is obvious: heading › section › example › note.",
     "showcase.checklist.4": "Pages work as references: screenshot comparison reveals design regressions.",
 
     "showcase.overview.apply": "Apply",
