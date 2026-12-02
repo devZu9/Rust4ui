@@ -165,6 +165,34 @@ fn test_snapshot_slider() {
     harness.snapshot("widget_slider");
 }
 
+/// Длинный текст Label переносится и увеличивает высоту виджета (не обрезается).
+#[test]
+fn test_label_wraps_and_grows() {
+    let text = "Длинная метка, которая обязана перенестись на несколько строк при узкой ширине и не обрезаться снизу.";
+    let node = serde_json::json!({"type": "Label", "text": text, "width": 160});
+    let mut harness = ui_helpers::harness_for_node(node);
+    harness.run();
+    let height = harness.get_by_label(text).rect().height();
+    assert!(
+        height > 24.0,
+        "метка должна занимать больше одной строки, высота: {height}"
+    );
+}
+
+/// Длинный текст Caption переносится и увеличивает высоту виджета (не обрезается).
+#[test]
+fn test_caption_wraps_and_grows() {
+    let text = "Длинная подпись, которая обязана перенестись на несколько строк при узкой ширине и не обрезаться снизу.";
+    let node = serde_json::json!({"type": "Caption", "text": text, "width": 160});
+    let mut harness = ui_helpers::harness_for_node(node);
+    harness.run();
+    let height = harness.get_by_label(text).rect().height();
+    assert!(
+        height > 24.0,
+        "подпись должна занимать больше одной строки, высота: {height}"
+    );
+}
+
 /// Полное демо-дерево (demo/ui.json после $ref-резолва) рендерится без паники.
 #[test]
 fn test_render_demo_tree() {
