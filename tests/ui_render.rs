@@ -193,6 +193,23 @@ fn test_caption_wraps_and_grows() {
     );
 }
 
+/// Ссылка с длинной подписью занимает больше старых фиксированных 200px (текст измеряется).
+#[test]
+fn test_hyperlink_fits_text() {
+    let text = "https://github.com/devZu9/Rust4ui/blob/main/docs/decisions/README.md";
+    let node = serde_json::json!({"type": "Hyperlink", "url": text, "text": text});
+    let mut harness = ui_helpers::harness_for_node(node);
+    harness.run();
+    let width = harness
+        .get_all_by_label(text)
+        .map(|node| node.rect().width())
+        .fold(0.0f32, f32::max);
+    assert!(
+        width > 260.0,
+        "ссылка должна занимать ширину своего текста, а не 200px, ширина: {width}"
+    );
+}
+
 /// Полное демо-дерево (demo/ui.json после $ref-резолва) рендерится без паники.
 #[test]
 fn test_render_demo_tree() {
