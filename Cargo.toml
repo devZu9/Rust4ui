@@ -1,4 +1,7 @@
-# v1.0.2 (2026-08-19) Cargo.toml 
+# v1.0.3 (2026-12-03) Cargo.toml 
+[workspace]
+members = ["showcase"]
+
 [package]
 name = "rust4ui"
 version = "0.5.2"

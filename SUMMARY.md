@@ -1,4 +1,4 @@
-<!-- v1.0.2 (2026-08-20) SUMMARY.md -->
+<!-- v1.0.3 (2026-12-03) SUMMARY.md -->
 # Rust4ui — Summary
 
 **Rust4ui** (Rust for UI) — комбайн для быстрого прототипирования и сборки UI на Rust/egui.
@@ -42,6 +42,7 @@ UI собирается как конструктор из трёх слоёв:
 - **Дизайн-словарь** — имена виджетов вдохновлены сторонним проектом [EFx](https://github.com/ZhukMax/efx), но технической зависимости нет
 - **i18n с первого дня** — `{{key}}` из `locales/*.json`, плюрализация (CLDR), runtime-переключение языка
 - **StateRegistry** — привязка данных к UI (`binding` в JSON → переменная в Rust)
+- **Витрина `showcase`** — отдельный крейт workspace: единая тема (`showcase/theme.json`), страницы-вкладки (обзор, кнопки, ввод, компоновка, элементы интерфейса); служит эталоном для визуальной проверки. Запуск: `cargo run -p showcase`
 - **ActionRegistry** — функции по имени из JSON (`action` → Rust-коллбэк)
 - **widget_paint_custom** — единый слой отрисовки для custom-paint виджетов: alloc, фон, обводка, тени, padding/margin, state-атрибуты. Принимает `ctx: &RenderCtx`. **widget_paint_egui** — то же + child_ui для egui-виджетов.
 - **`get_attr_ctx`** — универсальная функция чтения атрибута с state (hover/click/focus) + _parent theme fallback. Принимает `Option<&egui::Response>` — `None` для базовых атрибутов, `Some(&resp)` для state-зависимых. Заменяет `resolve_state_attr`.

@@ -1,0 +1,141 @@
+{
+  "_version": "v1.0.0 (2026-12-03) buttons.json",
+
+  "type": "Tab",
+  "id": "buttons",
+  "title": "{{showcase.tab.buttons}}",
+  "children": [
+    {
+      "type": "ScrollArea",
+      "axis": "vertical",
+      "max_height": 540,
+      "children": [
+        {
+          "type": "Column",
+          "gap": 14,
+          "children": [
+            { "type": "Label", "text": "{{showcase.buttons.title}}", "size": 20, "bold": true },
+            { "type": "Label", "text": "{{showcase.buttons.lead}}", "size": 13, "color": "#98A2B3" },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.buttons.variants}}" },
+            {
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "Button",
+                  "text": "{{showcase.buttons.primary}}",
+                  "action": "click",
+                  "target": "primary",
+                  "background": "#22314A",
+                  "border": [1, "#6EA8FE"]
+                },
+                {
+                  "type": "Button",
+                  "text": "{{showcase.buttons.secondary}}",
+                  "action": "click",
+                  "target": "secondary"
+                },
+                {
+                  "type": "Button",
+                  "text": "{{showcase.buttons.danger}}",
+                  "action": "click",
+                  "target": "danger",
+                  "background": "#3A2428",
+                  "border": [1, "#E06C75"],
+                  "color_text": "#E06C75"
+                }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.buttons.icons}}" },
+            {
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "Button",
+                  "text": "{{showcase.buttons.with_icon}}",
+                  "icon": "pencil-simple",
+                  "action": "click",
+                  "target": "pencil"
+                },
+                {
+                  "type": "Button",
+                  "text": "{{showcase.buttons.align_left}}",
+                  "icon": "text-align-left",
+                  "align": "left",
+                  "action": "click",
+                  "target": "align-left"
+                },
+                {
+                  "type": "Button",
+                  "text": "{{showcase.buttons.tooltip}}",
+                  "tooltip": "{{showcase.buttons.tooltip_text}}",
+                  "action": "click",
+                  "target": "tooltip"
+                }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.buttons.borders}}" },
+            {
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "Button",
+                  "text": "{{showcase.buttons.border_solid}}",
+                  "action": "click",
+                  "target": "border-solid",
+                  "border": [2, "#6EA8FE"]
+                },
+                {
+                  "type": "Button",
+                  "text": "{{showcase.buttons.border_dash}}",
+                  "action": "click",
+                  "target": "border-dash",
+                  "border": [2, "#57C785", "dash", 6]
+                },
+                {
+                  "type": "Button",
+                  "text": "{{showcase.buttons.border_dot}}",
+                  "action": "click",
+                  "target": "border-dot",
+                  "border": [3, "#E8B45A", "dot", 4]
+                }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.buttons.icon_buttons}}" },
+            {
+              "type": "Row",
+              "gap": 4,
+              "children": [
+                { "type": "IconButton", "icon": "gear-six", "action": "click", "target": "gear", "tooltip": "gear-six" },
+                { "type": "IconButton", "icon": "folder-simple", "action": "click", "target": "folder", "tooltip": "folder-simple" },
+                { "type": "IconButton", "icon": "magnifying-glass", "action": "click", "target": "search", "tooltip": "magnifying-glass" },
+                { "type": "IconButton", "icon": "play", "action": "click", "target": "play", "tooltip": "play" },
+                { "type": "IconButton", "icon": "pause", "action": "click", "target": "pause", "tooltip": "pause" },
+                { "type": "IconButton", "icon": "trash-simple", "action": "click", "target": "trash", "tooltip": "trash-simple" }
+              ]
+            },
+
+            { "type": "Separator" },
+            {
+              "type": "Label",
+              "text": "{{showcase.buttons.status}}: {status_text}",
+              "size": 12,
+              "monospace": true,
+              "color": "#98A2B3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

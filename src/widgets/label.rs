@@ -1,4 +1,6 @@
-// v1.0.0 (2026-08-04) label.rs 
+// v1.0.1 (2026-12-03) label.rs
+// Метка измеряет текст (галли) и занимает свою реальную высоту — длинный текст переносится,
+// а не обрезается фиксированными 200×size+8. Ширина переноса: атрибут width или доступная.
 use crate::renderer::{attr_bool, attr_f64, attr_str, resolve_text, RenderCtx};
 
 pub fn render(ui: &mut egui::Ui, node: &serde_json::Value, ctx: &RenderCtx) {
@@ -14,7 +16,7 @@ pub fn render(ui: &mut egui::Ui, node: &serde_json::Value, ctx: &RenderCtx) {
     let bold = attr_bool(node, "bold").unwrap_or(false);
     let italic = attr_bool(node, "italic").unwrap_or(false);
     let monospace = attr_bool(node, "monospace").unwrap_or(false);
-    let wrap = attr_bool(node, "wrap").unwrap_or(false);
+    let wrap = attr_bool(node, "wrap").unwrap_or(true);
 
     let color_str = attr_str(node, "color");
     let color = color_str
@@ -22,23 +24,43 @@ pub fn render(ui: &mut egui::Ui, node: &serde_json::Value, ctx: &RenderCtx) {
         .unwrap_or(egui::Color32::from_rgb(0xCC, 0xCC, 0xCC));
 
     let mut rich = egui::RichText::new(text).size(size as f32).color(color);
-    if bold { rich = rich.strong(); }
-    if italic { rich = rich.italics(); }
-    if monospace { rich = rich.monospace(); }
+    if bold {
+        rich = rich.strong();
+    }
+    if italic {
+        rich = rich.italics();
+    }
+    if monospace {
+        rich = rich.monospace();
+    }
 
-    let (_r, _) = crate::widgets::base::widget_paint_egui(
-        ui, node, ctx,
-        egui::vec2(200.0, size as f32 + 8.0), egui::Sense::hover(), true,
-        |ui| {
-            if wrap {
-                ui.label(rich);
-            } else if attr_bool(node, "heading").unwrap_or(false) {
-                ui.heading(rich);
-            } else {
-                ui.label(rich);
-            }
-        },
+    let wrap_width = attr_f64(node, "width")
+        .map(|w| w as f32)
+        .unwrap_or_else(|| ui.available_width().max(60.0));
+    let wrap_mode = if wrap {
+        egui::TextWrapMode::Wrap
+    } else {
+        egui::TextWrapMode::Extend
+    };
+
+    let galley = egui::WidgetText::from(rich).into_galley(
+        ui,
+        Some(wrap_mode),
+        wrap_width,
+        egui::TextStyle::Body,
     );
+    let galley_size = galley.size();
+
+    let out = crate::widgets::base::widget_paint_custom(
+        ui,
+        node,
+        ctx,
+        egui::vec2(galley_size.x, galley_size.y),
+        egui::Sense::hover(),
+        true,
+    );
+
+    ui.painter().galley(out.inner_rect.left_top(), galley, color);
 }
 
 #[cfg(test)]
@@ -53,4 +75,3 @@ mod tests {
         assert!(!attr_bool(&json, "bold").unwrap_or(false));
     }
 }
-

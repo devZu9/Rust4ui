@@ -1,0 +1,115 @@
+{
+  "_version": "v1.0.0 (2026-12-03) chrome.json",
+
+  "type": "Tab",
+  "id": "chrome",
+  "title": "{{showcase.tab.chrome}}",
+  "children": [
+    {
+      "type": "ScrollArea",
+      "axis": "vertical",
+      "max_height": 540,
+      "children": [
+        {
+          "type": "Column",
+          "gap": 14,
+          "children": [
+            { "type": "Label", "text": "{{showcase.chrome.title}}", "size": 20, "bold": true },
+            { "type": "Label", "text": "{{showcase.chrome.lead}}", "size": 13, "color": "#98A2B3" },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.chrome.menu}}" },
+            {
+              "type": "MenuBar",
+              "children": [
+                {
+                  "type": "Menu",
+                  "text": "{{showcase.chrome.menu_file}}",
+                  "children": [
+                    { "type": "MenuItem", "text": "{{showcase.chrome.item_new}}", "icon": "file-plus", "action": "click", "target": "menu-new" },
+                    { "type": "MenuItem", "text": "{{showcase.chrome.item_open}}", "icon": "folder-open", "action": "click", "target": "menu-open" },
+                    { "type": "MenuItem", "text": "{{showcase.chrome.item_save}}", "icon": "floppy-disk", "action": "click", "target": "menu-save" }
+                  ]
+                },
+                {
+                  "type": "Menu",
+                  "text": "{{showcase.chrome.menu_view}}",
+                  "children": [
+                    { "type": "MenuItem", "text": "{{showcase.chrome.item_sidebar}}", "icon": "sidebar-simple", "action": "click", "target": "menu-sidebar" }
+                  ]
+                },
+                {
+                  "type": "Menu",
+                  "text": "{{showcase.chrome.menu_help}}",
+                  "children": [
+                    { "type": "MenuItem", "text": "{{showcase.chrome.item_about}}", "icon": "info", "action": "click", "target": "menu-about" }
+                  ]
+                }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.chrome.icons}}" },
+            {
+              "type": "IconBar",
+              "direction": "horizontal",
+              "height": 44,
+              "children": [
+                { "type": "IconButton", "icon": "house", "action": "click", "target": "bar-home", "tooltip": "house" },
+                { "type": "IconButton", "icon": "magnifying-glass", "action": "click", "target": "bar-search", "tooltip": "magnifying-glass" },
+                { "type": "IconButton", "icon": "bell", "action": "click", "target": "bar-bell", "tooltip": "bell" },
+                { "type": "IconButton", "icon": "user", "action": "click", "target": "bar-user", "tooltip": "user" },
+                { "type": "Spacer" },
+                { "type": "IconButton", "icon": "power", "action": "click", "target": "bar-power", "tooltip": "power" }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.chrome.feedback}}" },
+            {
+              "type": "Row",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "Row",
+                  "gap": 6,
+                  "children": [
+                    { "type": "Indicator", "color": "#57C785", "size": "10" },
+                    { "type": "Label", "text": "{{showcase.chrome.ok}}", "size": 13 }
+                  ]
+                },
+                {
+                  "type": "Row",
+                  "gap": 6,
+                  "children": [
+                    { "type": "Indicator", "color": "#E8B45A", "size": "10" },
+                    { "type": "Label", "text": "{{showcase.chrome.warn}}", "size": 13 }
+                  ]
+                },
+                {
+                  "type": "Row",
+                  "gap": 6,
+                  "children": [
+                    { "type": "Indicator", "color": "#E06C75", "size": "10" },
+                    { "type": "Label", "text": "{{showcase.chrome.err}}", "size": 13 }
+                  ]
+                },
+                { "type": "Spinner", "text": "{{showcase.chrome.loading}}" }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.chrome.statusbar}}" },
+            {
+              "type": "StatusBar",
+              "children": [
+                { "type": "Label", "text": "{{showcase.chrome.status_ready}}", "size": 12, "color": "#98A2B3" },
+                { "type": "Label", "text": "{status_text}", "size": 12, "monospace": true, "color": "#6EA8FE" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

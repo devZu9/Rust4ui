@@ -1,0 +1,25 @@
+{
+  "_version": "v1.0.0 (2026-12-03) header.json",
+
+  "type": "Column",
+  "gap": 4,
+  "padding": 24,
+  "children": [
+    {
+      "type": "Label",
+      "text": "{{showcase.title}}",
+      "size": 26,
+      "bold": true
+    },
+    {
+      "type": "Label",
+      "text": "{{showcase.lead}}",
+      "size": 13,
+      "color": "#98A2B3"
+    },
+    {
+      "type": "Caption",
+      "text": "{{showcase.hint}}"
+    }
+  ]
+}

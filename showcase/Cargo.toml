@@ -1,0 +1,15 @@
+# v1.0.0 (2026-12-03) Cargo.toml
+[package]
+name = "showcase"
+version = "0.1.0"
+edition = "2021"
+description = "Витрина возможностей Rust4ui — эталонные страницы и живые примеры виджетов"
+license = "MIT"
+publish = false
+
+[dependencies]
+rust4ui = { path = ".." }
+egui = "0.32"
+eframe = "0.32"
+serde_json = "1"
+log = "0.4"

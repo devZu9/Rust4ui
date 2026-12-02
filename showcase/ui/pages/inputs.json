@@ -1,0 +1,130 @@
+{
+  "_version": "v1.0.0 (2026-12-03) inputs.json",
+
+  "type": "Tab",
+  "id": "inputs",
+  "title": "{{showcase.tab.inputs}}",
+  "children": [
+    {
+      "type": "ScrollArea",
+      "axis": "vertical",
+      "max_height": 540,
+      "children": [
+        {
+          "type": "Column",
+          "gap": 12,
+          "children": [
+            { "type": "Label", "text": "{{showcase.inputs.title}}", "size": 20, "bold": true },
+            { "type": "Label", "text": "{{showcase.inputs.lead}}", "size": 13, "color": "#98A2B3" },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.inputs.text}}" },
+            {
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                { "type": "TextField", "binding": "name", "hint": "{{showcase.inputs.name_hint}}" },
+                { "type": "TextField", "binding": "password", "mode": "password", "width": 180 },
+                {
+                  "type": "Button",
+                  "text": "{{showcase.inputs.greet}}",
+                  "icon": "hand-waving",
+                  "action": "greeting"
+                }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.inputs.multiline}}" },
+            { "type": "TextField", "binding": "description", "multiline": true, "width": 420, "desired_rows": 3 },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.inputs.number}}" },
+            {
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "NumberField",
+                  "binding": "font_size",
+                  "min": 8,
+                  "max": 72,
+                  "step": 2,
+                  "decimals": 0,
+                  "width": 90,
+                  "stepper_show": "always"
+                },
+                {
+                  "type": "Label",
+                  "text": "{font_size}px",
+                  "size": 13,
+                  "monospace": true,
+                  "color": "#98A2B3"
+                }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.inputs.checkbox}}" },
+            {
+              "type": "Column",
+              "gap": 4,
+              "children": [
+                { "type": "Checkbox", "binding": "use_gpu", "text": "{{showcase.inputs.gpu}}" },
+                { "type": "Checkbox", "binding": "auto_start", "text": "{{showcase.inputs.autostart}}" }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.inputs.radio}}" },
+            {
+              "type": "RadioGroup",
+              "binding": "density",
+              "direction": "horizontal",
+              "options": [
+                { "value": 0, "text": "{{showcase.inputs.dense}}" },
+                { "value": 1, "text": "{{showcase.inputs.normal}}" },
+                { "value": 2, "text": "{{showcase.inputs.airy}}" }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.inputs.slider}}" },
+            {
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                { "type": "Slider", "binding": "volume", "min": 0, "max": 100, "step": 1, "width": 240 },
+                { "type": "Label", "text": "{volume}%", "size": 13, "monospace": true, "color": "#6EA8FE" }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.inputs.combo}}" },
+            { "type": "ComboBox", "binding": "selected_device", "items": "device_list", "width": 320 },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.inputs.color}}" },
+            {
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                { "type": "ColorPicker", "binding": "accent" },
+                { "type": "Label", "text": "{accent}", "size": 13, "monospace": true, "color": "#98A2B3" }
+              ]
+            },
+
+            { "type": "Separator" },
+            {
+              "type": "Label",
+              "text": "{{showcase.inputs.status}}: {status_text}",
+              "size": 12,
+              "monospace": true,
+              "color": "#98A2B3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

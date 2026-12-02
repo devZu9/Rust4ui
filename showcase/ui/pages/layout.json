@@ -1,0 +1,149 @@
+{
+  "_version": "v1.0.0 (2026-12-03) layout.json",
+
+  "type": "Tab",
+  "id": "layout",
+  "title": "{{showcase.tab.layout}}",
+  "children": [
+    {
+      "type": "ScrollArea",
+      "axis": "vertical",
+      "max_height": 540,
+      "children": [
+        {
+          "type": "Column",
+          "gap": 14,
+          "children": [
+            { "type": "Label", "text": "{{showcase.layout.title}}", "size": 20, "bold": true },
+            { "type": "Label", "text": "{{showcase.layout.lead}}", "size": 13, "color": "#98A2B3" },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.layout.panel}}" },
+            {
+              "type": "Panel",
+              "children": [
+                {
+                  "type": "Column",
+                  "gap": 10,
+                  "children": [
+                    { "type": "Label", "text": "{{showcase.layout.panel_outer}}", "size": 14, "bold": true },
+                    {
+                      "type": "Panel",
+                      "background": "#1C2230",
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "Column",
+                          "gap": 4,
+                          "children": [
+                            { "type": "Label", "text": "{{showcase.layout.panel_inner}}", "size": 13 },
+                            { "type": "Caption", "text": "{{showcase.layout.panel_note}}" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.layout.grid}}" },
+            {
+              "type": "Grid",
+              "columns": 3,
+              "spacing_x": 16,
+              "spacing_y": 6,
+              "striped": true,
+              "children": [
+                { "type": "Caption", "text": "{{showcase.layout.col_widget}}" },
+                { "type": "Caption", "text": "{{showcase.layout.col_state}}" },
+                { "type": "Caption", "text": "{{showcase.layout.col_note}}" },
+                { "type": "Label", "text": "Button", "size": 13 },
+                { "type": "Label", "text": "normal / hover / click", "size": 13, "color": "#57C785" },
+                { "type": "Label", "text": "{{showcase.layout.row_button}}", "size": 13, "color": "#98A2B3" },
+                { "type": "Label", "text": "TextField", "size": 13 },
+                { "type": "Label", "text": "normal / focus", "size": 13, "color": "#57C785" },
+                { "type": "Label", "text": "{{showcase.layout.row_field}}", "size": 13, "color": "#98A2B3" },
+                { "type": "Label", "text": "Tabs", "size": 13 },
+                { "type": "Label", "text": "active", "size": 13, "color": "#57C785" },
+                { "type": "Label", "text": "{{showcase.layout.row_tabs}}", "size": 13, "color": "#98A2B3" }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.layout.columns}}" },
+            {
+              "type": "Row",
+              "columns": 3,
+              "children": [
+                {
+                  "type": "Panel",
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "Column",
+                      "gap": 4,
+                      "children": [
+                        { "type": "Label", "text": "{{showcase.layout.col_a}}", "size": 13, "bold": true },
+                        { "type": "Caption", "text": "{{showcase.layout.col_a_note}}" }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Panel",
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "Column",
+                      "gap": 4,
+                      "children": [
+                        { "type": "Label", "text": "{{showcase.layout.col_b}}", "size": 13, "bold": true },
+                        { "type": "Caption", "text": "{{showcase.layout.col_b_note}}" }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Panel",
+                  "padding": 12,
+                  "children": [
+                    {
+                      "type": "Column",
+                      "gap": 4,
+                      "children": [
+                        { "type": "Label", "text": "{{showcase.layout.col_c}}", "size": 13, "bold": true },
+                        { "type": "Caption", "text": "{{showcase.layout.col_c_note}}" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+
+            { "type": "Separator" },
+            { "type": "Caption", "text": "{{showcase.layout.flow}}" },
+            {
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                { "type": "Label", "text": "{{showcase.layout.left}}", "size": 13 },
+                { "type": "Spacer" },
+                { "type": "Button", "text": "{{showcase.layout.right_button}}", "action": "click", "target": "spacer-right", "min_width": 120 }
+              ]
+            },
+            { "type": "Separator" },
+            {
+              "type": "Label",
+              "text": "{{showcase.layout.status}}: {status_text}",
+              "size": 12,
+              "monospace": true,
+              "color": "#98A2B3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

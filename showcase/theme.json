@@ -1,0 +1,162 @@
+{
+  "_version": "v1.0.0 (2026-12-03) theme.json",
+
+  "vars": {
+    "bg": "#0F1218",
+    "bg_panel": "#161A22",
+    "bg_elevated": "#1C2230",
+    "text": "#E6EAF2",
+    "text_dim": "#98A2B3",
+    "text_muted": "#6B7484",
+    "border": "#2A3242",
+    "accent": "#6EA8FE",
+    "accent_soft": "#22314A",
+    "success": "#57C785",
+    "warning": "#E8B45A",
+    "danger": "#E06C75",
+    "space_xs": 4,
+    "space_sm": 8,
+    "space_md": 12,
+    "space_lg": 16,
+    "space_xl": 24,
+    "radius_sm": 6,
+    "radius_md": 10,
+    "radius_lg": 14
+  },
+
+  "global": {
+    "item_spacing_x": 8,
+    "item_spacing_y": 8
+  },
+
+  "Label": {
+    "color": "$text",
+    "size": 14,
+    "margin": 0
+  },
+  "Caption": {
+    "color": "$text_muted",
+    "size": 11,
+    "margin": 0
+  },
+  "Separator": {
+    "color": "$border",
+    "space": 6,
+    "margin": 0
+  },
+  "Button": {
+    "background": "$bg_elevated",
+    "background_hover": "$accent_soft",
+    "background_click": "$accent_soft",
+    "border": [1, "$border"],
+    "border_hover": [1, "$accent"],
+    "rounding": 8,
+    "padding": [8, 16],
+    "min_width": 120,
+    "color_text": "$text",
+    "color_icon": "$accent",
+    "margin": 0
+  },
+  "IconButton": {
+    "icon_size": 18,
+    "rounding": 8,
+    "padding": [8],
+    "margin": [2],
+    "background": ["#000000", 0],
+    "background_hover": "$accent_soft",
+    "color": "$text_dim",
+    "color_hover": "$accent",
+    "tooltip_delay": 0.3
+  },
+  "TextField": {
+    "width": 240,
+    "height": 34,
+    "rounding": 8,
+    "padding": [6, 12],
+    "background": "$bg_panel",
+    "border": [1, "$border"],
+    "border_hover": [1, "$accent"],
+    "border_focus": [1, "$accent"],
+    "margin": 0
+  },
+  "Checkbox": {
+    "margin": 0
+  },
+  "RadioGroup": {
+    "margin": 0
+  },
+  "Slider": {
+    "width": 220,
+    "margin": 0
+  },
+  "ComboBox": {
+    "width": 240,
+    "height": 22,
+    "rounding": 8,
+    "margin": 0
+  },
+  "Tabs": {
+    "active_color": "$accent",
+    "inactive_color": "$text_dim",
+    "tab_padding": 10,
+    "gap": 6,
+    "padding": [0, 0, 8, 0]
+  },
+  "Panel": {
+    "background": "$bg_panel",
+    "border": [1, "$border"],
+    "rounding": 12,
+    "padding": 16
+  },
+  "StatusBar": {
+    "background": "$bg_panel",
+    "border": [1, "$border"],
+    "height": 28,
+    "padding": [0, 12]
+  },
+  "MenuBar": {
+    "background": "$bg_panel",
+    "border": [1, "$border"],
+    "rounding": 8,
+    "padding": [2, 4],
+    "gap": 2
+  },
+  "Menu": {
+    "rounding": 6,
+    "padding": [6, 12],
+    "color_text": "$text",
+    "background_hover": "$accent_soft",
+    "popup_background": "$bg_elevated",
+    "popup_border": [1, "$border"],
+    "popup_padding": 6,
+    "popup_gap": 2,
+    "popup_min_width": 180,
+    "popup_shadow": [0.35, "under", "#000000", 4, 6]
+  },
+  "MenuItem": {
+    "rounding": 6,
+    "padding": [6, 10],
+    "color_text": "$text",
+    "color_icon": "$accent",
+    "background_hover": "$accent_soft",
+    "margin": 0
+  },
+  "Hyperlink": {
+    "margin": 0
+  },
+  "Grid": {
+    "margin": 0
+  },
+  "ScrollArea": {
+    "margin": 0
+  },
+  "Column": {
+    "gap": 0,
+    "padding": 0
+  },
+  "Row": {
+    "gap": 0,
+    "padding": 0,
+    "align": "center"
+  }
+}

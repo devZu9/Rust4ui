@@ -1,0 +1,115 @@
+{
+  "_version": "v1.0.0 (2026-12-03) overview.json",
+
+  "type": "Tab",
+  "id": "overview",
+  "title": "{{showcase.tab.overview}}",
+  "children": [
+    {
+      "type": "ScrollArea",
+      "axis": "vertical",
+      "max_height": 540,
+      "children": [
+        {
+          "type": "Column",
+          "gap": 16,
+          "children": [
+            {
+              "type": "Row",
+              "columns": 3,
+              "children": [
+                {
+                  "type": "Panel",
+                  "children": [
+                    {
+                      "type": "Column",
+                      "gap": 6,
+                      "children": [
+                        { "type": "Label", "text": "{{showcase.card.engine}}", "size": 14, "bold": true },
+                        { "type": "Caption", "text": "{{showcase.card.engine_desc}}" }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Panel",
+                  "children": [
+                    {
+                      "type": "Column",
+                      "gap": 6,
+                      "children": [
+                        { "type": "Label", "text": "{{showcase.card.theme}}", "size": 14, "bold": true },
+                        { "type": "Caption", "text": "{{showcase.card.theme_desc}}" }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "Panel",
+                  "children": [
+                    {
+                      "type": "Column",
+                      "gap": 6,
+                      "children": [
+                        { "type": "Label", "text": "{{showcase.card.widgets}}", "size": 14, "bold": true },
+                        { "type": "Caption", "text": "{{showcase.card.widgets_desc}}" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Panel",
+              "children": [
+                {
+                  "type": "Column",
+                  "gap": 8,
+                  "children": [
+                    { "type": "Label", "text": "{{showcase.checklist.title}}", "size": 15, "bold": true },
+                    { "type": "Label", "text": "{{showcase.checklist.1}}", "size": 13 },
+                    { "type": "Label", "text": "{{showcase.checklist.2}}", "size": 13 },
+                    { "type": "Label", "text": "{{showcase.checklist.3}}", "size": 13 },
+                    { "type": "Label", "text": "{{showcase.checklist.4}}", "size": 13 }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Row",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "Button",
+                  "text": "{{showcase.overview.apply}}",
+                  "icon": "check",
+                  "action": "apply",
+                  "background": "#22314A",
+                  "border": [1, "#6EA8FE"]
+                },
+                {
+                  "type": "Button",
+                  "text": "{{showcase.overview.reset}}",
+                  "icon": "arrows-clockwise",
+                  "action": "reset"
+                },
+                {
+                  "type": "Hyperlink",
+                  "url": "https://github.com/devZu9/Rust4ui",
+                  "text": "{{showcase.overview.repo}}"
+                }
+              ]
+            },
+            {
+              "type": "Label",
+              "text": "{{showcase.overview.status}}: {status_text}",
+              "size": 12,
+              "monospace": true,
+              "color": "#98A2B3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
